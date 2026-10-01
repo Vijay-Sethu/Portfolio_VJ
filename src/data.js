@@ -22,15 +22,15 @@ export const navLinks = [
 ];
 
 export const experiences = [
-  { period: '2025 - Present', role: 'Technical Lead', company: 'HCL', location: 'India', description: 'Working on the HP E-Commerce platform using the WCS framework, JSP, React.js, SQL and JavaScript to drive feature delivery and scalable front-end development.', tech: ['WCS', 'JSP', 'React.js', 'SQL', 'JavaScript'], current: true },
-  { period: '2022 - 2025', role: 'Software Developer', company: 'DecisionFacts.ai', location: 'Chennai', description: 'Developing data-driven web applications with a strong focus on front-end architecture, API integration, user experience and scalable application development.', tech: ['React', 'JavaScript', 'Node.js', 'REST APIs', 'MongoDB'] },
+  { period: '2025 - Present', role: 'Technical Lead', company: 'HCL', location: 'India', description: 'Working on the HP E-Commerce platform using the WCS framework, JSP, React.js, SQL and JavaScript to drive feature delivery and scalable front-end development.', tech: ['JavaScript','React.js', 'React Native', 'SQL', 'Node.js', 'Next.js', 'Nest.js'], current: true },
+  { period: '2022 - 2025', role: 'Software Developer', company: 'DecisionFacts.ai', location: 'Chennai', description: 'Developing data-driven web applications with a strong focus on front-end architecture, API integration, user experience and scalable application development.', tech: ['JavaScript', 'React.js', 'Node.js', 'REST APIs', 'Springboot', 'MongoDB'] },
   { period: '2021 - 2022', role: 'UI Developer', company: 'BugTreat Technologies', location: 'Madurai', description: 'Built responsive and user-focused websites while transforming design concepts into reusable and maintainable front-end interfaces.', tech: ['HTML5', 'CSS3', 'SASS', 'jQuery', 'Bootstrap'] },
   { period: '2019 - 2021', role: 'Service Delivery Executive', company: 'Neeyamo Enterprise Solutions', location: 'Madurai', description: 'Managed client-facing operations, daily workflows and service delivery while developing strong communication, problem-solving and process-management skills.', tech: [] },
 ];
 
 export const skills = {
-  Frontend: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'Responsive Design'],
-  Backend: ['Node.js', 'Spring Boot', 'REST API'],
+  Frontend: ['React', 'React Native', 'Next', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'Responsive Design'],
+  Backend: ['Node.js', 'Nest', 'Spring Boot', 'REST API'],
   Database: ['MongoDB', 'SQL'],
   Tools: ['Git', 'GitHub', 'VS Code', 'Figma'],
 };
@@ -66,7 +66,7 @@ export const projects = [
     category: 'Business Management',
     type: 'Customer and payment management',
     status: 'Live',
-    year: '2023',
+    year: '2025',
     featured: true,
     image: chitbookDashboard,
     website: 'https://vbchit.panchalohamsilverjewellery.com/home',
@@ -89,7 +89,7 @@ export const projects = [
     category: 'Business Management',
     type: 'Inventory management app',
     status: 'GitHub Only',
-    year: '2026',
+    year: '2025',
     featured: false,
     image: inventoryDashboard,
     website: '',

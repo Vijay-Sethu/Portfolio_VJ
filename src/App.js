@@ -15,8 +15,11 @@ import Approach from './components/Approach';
 import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
 
-/* ── Lerp utility ── */
-const lerp = (a, b, t) => a + (b - a) * t;
+const positionCursor = (element, x, y) => {
+  if (!element) return;
+  element.style.setProperty('--cursor-x', `${x}px`);
+  element.style.setProperty('--cursor-y', `${y}px`);
+};
 
 /* ── Text scramble characters ── */
 const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?/~`';
@@ -93,44 +96,27 @@ function App() {
     };
   }, []);
 
-  /* ── Smooth cursor animation loop ── */
+  /* ── Smooth trailing cursor elements only while they are moving ── */
   const animateCursor = useCallback(() => {
     const mx = mousePos.current.x;
     const my = mousePos.current.y;
 
-    dotPos.current.x = lerp(dotPos.current.x, mx, 0.35);
-    dotPos.current.y = lerp(dotPos.current.y, my, 0.35);
-    ringPos.current.x = lerp(ringPos.current.x, mx, 0.15);
-    ringPos.current.y = lerp(ringPos.current.y, my, 0.15);
-    glowPos.current.x = lerp(glowPos.current.x, mx, 0.08);
-    glowPos.current.y = lerp(glowPos.current.y, my, 0.08);
+    ringPos.current.x += (mx - ringPos.current.x) * 0.65;
+    ringPos.current.y += (my - ringPos.current.y) * 0.65;
+    glowPos.current.x += (mx - glowPos.current.x) * 0.35;
+    glowPos.current.y += (my - glowPos.current.y) * 0.35;
 
-    if (dotRef.current) {
-      dotRef.current.style.left = `${dotPos.current.x}px`;
-      dotRef.current.style.top = `${dotPos.current.y}px`;
-    }
-    if (ringRef.current) {
-      ringRef.current.style.left = `${ringPos.current.x}px`;
-      ringRef.current.style.top = `${ringPos.current.y}px`;
-    }
-    if (glowRef.current) {
-      glowRef.current.style.left = `${glowPos.current.x}px`;
-      glowRef.current.style.top = `${glowPos.current.y}px`;
-    }
+    positionCursor(ringRef.current, ringPos.current.x, ringPos.current.y);
+    positionCursor(glowRef.current, glowPos.current.x, glowPos.current.y);
 
-    rafRef.current = requestAnimationFrame(animateCursor);
+    const ringDistance = Math.max(Math.abs(mx - ringPos.current.x), Math.abs(my - ringPos.current.y));
+    const glowDistance = Math.max(Math.abs(mx - glowPos.current.x), Math.abs(my - glowPos.current.y));
+    if (Math.max(ringDistance, glowDistance) > 0.5) {
+      rafRef.current = requestAnimationFrame(animateCursor);
+    } else {
+      rafRef.current = null;
+    }
   }, []);
-
-  /* ── Start/stop cursor animation ── */
-  useEffect(() => {
-    const isFine = window.matchMedia?.('(pointer: fine)')?.matches;
-    if (!isFine) return;
-
-    rafRef.current = requestAnimationFrame(animateCursor);
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, [animateCursor]);
 
   /* ── Track mouse globally ── */
   useEffect(() => {
@@ -148,10 +134,17 @@ function App() {
         ringPos.current.y = e.clientY;
         glowPos.current.x = e.clientX;
         glowPos.current.y = e.clientY;
+        positionCursor(ringRef.current, e.clientX, e.clientY);
+        positionCursor(glowRef.current, e.clientX, e.clientY);
         appEl?.classList.add('cursor-active');
       }
       mousePos.current.x = e.clientX;
       mousePos.current.y = e.clientY;
+      positionCursor(dotRef.current, e.clientX, e.clientY);
+
+      if (rafRef.current === null) {
+        rafRef.current = requestAnimationFrame(animateCursor);
+      }
     };
 
     const onLeave = () => {
@@ -170,8 +163,9 @@ function App() {
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('mouseleave', onLeave);
       document.removeEventListener('mouseenter', onEnter);
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     };
-  }, []);
+  }, [animateCursor]);
 
   /* ── Cursor hover state ── */
   useEffect(() => {

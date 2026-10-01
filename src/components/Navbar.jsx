@@ -1,4 +1,5 @@
 import { navLinks } from '../data';
+import logo from '../../src/images/vj-fav.png';
 
 export default function Navbar({ scrolled, menuOpen, setMenuOpen, scrollProgress, theme, setTheme }) {
   const closeMenu = () => setMenuOpen(false);
@@ -16,7 +17,7 @@ export default function Navbar({ scrolled, menuOpen, setMenuOpen, scrollProgress
       {/* Navigation */}
       <nav className={`nav ${scrolled ? 'nav--scrolled' : ''}`} aria-label="Main navigation">
         <a className="nav-logo" href="#home" onClick={closeMenu}>
-          <span className="nav-logo-icon">⌁</span>
+          <span className="nav-logo-icon"><img src={logo} /></span>
           <span>VJ</span>
         </a>
 

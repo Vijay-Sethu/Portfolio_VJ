@@ -6,8 +6,8 @@ export default function About() {
   ];
 
   const stats = [
-    { value: '5+', label: 'Years Experience' },
-    { value: '20+', label: 'Projects Shipped' },
+    { value: '6+', label: 'Years Experience' },
+    { value: '12+', label: 'Projects Shipped' },
     { value: '10+', label: 'Technologies' },
     { value: '100%', label: 'Curiosity' },
   ];
