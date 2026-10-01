@@ -17,7 +17,7 @@ export default function Navbar({ scrolled, menuOpen, setMenuOpen, scrollProgress
       {/* Navigation */}
       <nav className={`nav ${scrolled ? 'nav--scrolled' : ''}`} aria-label="Main navigation">
         <a className="nav-logo" href="#home" onClick={closeMenu}>
-          <span className="nav-logo-icon"><img src={logo} /></span>
+          <span className="nav-logo-icon"><img src={logo} alt='Logo'/></span>
           <span>VJ</span>
         </a>
 
