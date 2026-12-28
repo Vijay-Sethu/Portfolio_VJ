@@ -1,6 +1,7 @@
 import waterpandaDashboard from './images/waterpanda/dashboard.png';
 import chitbookDashboard from './images/chitbook/chitbook.png';
 import inventoryDashboard from './images/Inventory Management/inventory.png';
+import shopIqDashboard from './images/shopIQ/Home.png';
 import resume from './files/VIJAY_S_FullStack_Developer_resume.pdf';
 
 export const profile = {
@@ -36,6 +37,30 @@ export const skills = {
 };
 
 export const projects = [
+  {
+    id: 'shopiq',
+    name: 'ShopIQ',
+    category: 'E-Commerce',
+    type: 'AI shopping platform',
+    status: 'Live',
+    year: '2026',
+    featured: true,
+    image: shopIqDashboard,
+    website: 'https://shopiq-frontend-sga0.onrender.com/',
+    description: 'An AI shopping experience for product discovery, live deals, price tracking and smarter purchase comparisons.',
+    tech: ['React', 'JavaScript', 'REST API', 'Responsive UI'],
+    metrics: ['Live Deals', 'Price Tracking', 'Product Comparison'],
+    accent: 'violet',
+    github: '',
+    details: {
+      problem: 'Shoppers needed a clearer way to find relevant products and compare deals.',
+      approach: 'Built a focused shopping experience around search, live offers, price tracking and product comparison.',
+      solution: 'A responsive AI shopping interface that brings product discovery and deal information into one flow.',
+      platforms: 'Responsive web experience for product search, deals, price history and shopping recommendations.',
+      contribution: 'Front-end implementation, responsive interface design and API-driven shopping views.',
+      results: 'A streamlined experience that helps users evaluate products and discover better deals.',
+    },
+  },
   {
     id: 'waterpanda',
     name: 'WaterPanda',

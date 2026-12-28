@@ -1,9 +1,28 @@
 import { navLinks } from '../data';
 import logo from '../../src/images/vj-fav.png';
+import { useEffect } from 'react';
 
 export default function Navbar({ scrolled, menuOpen, setMenuOpen, scrollProgress, theme, setTheme }) {
   const closeMenu = () => setMenuOpen(false);
   const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+
+    document.addEventListener('keydown', closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [menuOpen, setMenuOpen]);
 
   return (
     <>
